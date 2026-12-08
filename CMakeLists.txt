@@ -1,0 +1,12 @@
+cmake_minimum_required(VERSION 4.4)
+project(ExecutionEngine)
+
+set(CMAKE_CXX_STANDARD 20)
+
+enable_testing()
+
+add_subdirectory(Codec)
+add_subdirectory(MarketData)
+add_subdirectory(OrderEntry)
+add_subdirectory(ThirdParty)
+add_subdirectory(Testing)
