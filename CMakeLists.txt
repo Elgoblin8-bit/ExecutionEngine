@@ -5,7 +5,7 @@ set(CMAKE_CXX_STANDARD 20)
 
 enable_testing()
 
-add_subdirectory(Codec)
+add_subdirectory(LibSlipstreamCodec)
 add_subdirectory(MarketData)
 add_subdirectory(OrderEntry)
 add_subdirectory(ThirdParty)
