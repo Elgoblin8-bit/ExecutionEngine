@@ -27,7 +27,7 @@ struct SessionControl
   uint8_t state;
 };
 
-// This is only used in contact with the MDClient
+// These are only used in contact with the MDClient
 struct QuoteBody
 {
   char symbol[12];
@@ -38,7 +38,13 @@ struct QuoteBody
   uint64_t ask_px;
 };
 
-// This is only used in contact with the OEClient
+struct QuoteMessage
+{
+  FrameHeader header;
+  QuoteBody body;
+};
+
+// These are only used in contact with the OEClient
 struct TradeBody
 {
   char symbol[12];
@@ -47,6 +53,12 @@ struct TradeBody
   uint64_t px;
   char aggressor;
   uint64_t id;
+};
+
+struct TradeMessage
+{
+  FrameHeader header;
+  TradeBody body;
 };
 
 static_assert(sizeof(FrameHeader) == 4, "Frame header size is not correct");

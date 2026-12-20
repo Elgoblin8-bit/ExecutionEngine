@@ -1,4 +1,6 @@
-add_library(codec GCMD.cpp GCOE.cpp WireProtocol.h OrderProtocol.h)
+add_library(codec GCMD.cpp GCOE.cpp
+        ../ProcessData/CsvReplay.h
+        ../ProcessData/CsvReplay.cpp)
 
 add_library(ExecutionEngine::codec ALIAS codec)
 
