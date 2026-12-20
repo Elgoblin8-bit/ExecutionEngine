@@ -52,9 +52,40 @@ if (text[2] != ':' || text[5] != ':' || text[8] != '.') {
   return ((*hh * 60 + *mm) * 60 + *ss) * 1000 + *ms;
 }
 
+// Ex: 34.19 -> 341900  [Fixed point x10,000]
 std::optional<std::int64_t> parsePriceFixed(std::string_view text) {
-  (void)text;
-  return std::nullopt;
+  std::string_view wholePart {text};
+  std::string_view fractional {};
+  bool hasPoint {};
+  auto point {text.find('.')};
+  if (point != std::string_view::npos) {
+    hasPoint = true;
+    wholePart = text.substr(0, point);
+    fractional = text.substr(point + 1);
+  }
+
+  auto whole {parseDigits(wholePart)};
+  if (!whole) {
+    return std::nullopt;
+  }
+
+  std::int64_t frac{};
+  if (hasPoint) {
+    if (fractional.empty() || fractional.size() > 4) {
+      return std::nullopt;
+    }
+    auto fracPart {parseDigits(fractional)};
+    if (!fracPart) {
+      return std::nullopt;
+    }
+    frac = *fracPart;
+    for (std::size_t i{fractional.size()}; i < 4; ++i) {
+      // 19 -> 190 -> 1900
+      frac *= 10;
+    }
+  }
+  std::int64_t res {*whole * 10000 + frac};
+  return res;
 }
 
 std::vector<std::string_view> splitFields(std::string_view line) {
