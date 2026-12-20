@@ -89,8 +89,21 @@ std::optional<std::int64_t> parsePriceFixed(std::string_view text) {
 }
 
 std::vector<std::string_view> splitFields(std::string_view line) {
-  (void)line;
-  return {};
+  std::vector<std::string_view> fields;
+  fields.reserve(10);
+
+  std::size_t startPoint{};
+  while (true) {
+    std::size_t commaPosition {line.find(',', startPoint)};
+    // End of line
+    if (commaPosition == std::string_view::npos) {
+      fields.push_back(line.substr(startPoint));
+      break;
+    }
+    fields.push_back(line.substr(startPoint, commaPosition - startPoint));
+    startPoint = commaPosition + 1;
+  }
+  return fields;
 }
 
 bool isBlank(std::string_view line) {
