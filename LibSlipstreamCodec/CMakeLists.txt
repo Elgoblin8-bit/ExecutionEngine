@@ -1,6 +1,6 @@
 add_library(codec GCMD.cpp GCOE.cpp
-        ../ProcessData/CsvReplay.h
-        ../ProcessData/CsvReplay.cpp)
+        ../ProcessData/CsvReplay.cpp
+        Timer.h)
 
 add_library(ExecutionEngine::codec ALIAS codec)
 
