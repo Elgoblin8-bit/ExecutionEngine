@@ -25,10 +25,6 @@ flowchart TB
 
      NetworkLayer:::processStyle
      BusinessLayer:::processStyle
-    classDef marketDataStyle stroke:#2dd4bf,fill:#f0fdfa
-    classDef slipstreamStyle stroke:#818cf8,fill:#eef2ff
-    classDef orderEntryStyle stroke:#a78bfa,fill:#f5f3ff
-    classDef processStyle stroke:#4ade80,fill:#f0fdf4
 ```
 
 ## Market Data Client Basic Overview
@@ -45,13 +41,4 @@ flowchart TB
     D -- "1. Connect via API" --> F["Order Gateway"]
     F -- Send quote bytestreams to slipstream --> E["Shared queue (lives on main app)"]
     E -- decoder in slipstream handles entries from queue --> G["Slipstream Server"]
-
-     A:::csvData
-     B:::processing
-     C:::processing
-     D:::client
-     F:::gatewayconnection
-     E:::sending
-     G:::gateway
-   
 ```
